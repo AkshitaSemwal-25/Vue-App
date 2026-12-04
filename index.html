@@ -94,21 +94,26 @@
 
                 };
             },
+            // Fetch the lessons data when the component is created
             created() {
                 this.fetchData();
             },
+            // Define methods for adding to cart, checking availability, toggling cart display, and handling checkout
             methods: {
                 addToCart(lesson) {
                     this.cart.push(lesson);
                     lesson.Availability -= 1;
                 },
+                // Check if a lesson can be added to the cart based on its availability
                 canAddToCart(lesson) {
                     return lesson.Availability > 0;
                 },
+                // Toggle the display of the cart section
                 toggleCart() {
                     this.displayCart = !this.displayCart;
 
                 },
+                // Handle the checkout process by sending order data to the backend and updating lesson availability
 
                 async alertCheckout() { // Prepare the order information 
                     const orderData = {
@@ -152,6 +157,7 @@
                     }
                 },
 
+            // Update the lesson availability in the backend after checkout
                 async updateLessons(lesson) {
                     let updateBody = {
                         Availability: lesson.Availability
@@ -167,6 +173,7 @@
                     }
                     let response = await (fetch (url, options));
                 },
+                // Display the lessons in the cart with their quantities
                 displayLessons() {
                     const lessonCounts = {};
                     for (let i = 0; i < this.cart.length; i++) {
@@ -182,6 +189,7 @@
                     return lessonCounts;
                 },
 
+                // Remove a lesson from the cart and update its availability
                 removeFromCart(lesson) {
                     const index = this.cart.indexOf(lesson);
                     if (index > -1) {
@@ -189,19 +197,22 @@
                         lesson.Availability += 1;
                     }
                 },
-
+                // Fetch the lessons data from the backend
                 async fetchData() {
                     const url = URL + "/lessons";
                     let response = await (fetch(url));
                     this.lessons = await response.json();
                 },
+                // Toggle the sorting order for lessons based on price
                 toggleSort() {
                     this.sortbyPrice = !this.sortbyPrice;
                 },
+                // Generate the image address for a lesson based on its image filename
                 imageAddress(lesson) {
                     return URL + "/images/" + lesson.Image;
                 }
             },
+            // Define computed properties for the number of items in the cart, checking required details, and sorting lessons
             computed: {
                 numberOfItems: function () {
                     return this.cart.length;
