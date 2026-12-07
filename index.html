@@ -44,7 +44,7 @@
                 <button class="sorting-button" @click="toggleSort">
                     Sort by Price: {{ sortbyPrice ? 'Low - High' : 'High - Low' }}
                 </button>
-
+ 
                 <p>Sort by Price:</p>
                 <select v-model="sortType">
                     <option disabled value="unknown">Choose</option>
@@ -223,11 +223,13 @@
                 canShowCart: function () {
                     return this.cart.length > 0;
                 },
+                // Sort the lessons based on the selected sort type and order
                 sortedLessons: function () {
                     const lessons = [...this.lessons];
                     if (this.sortType === 'unknown') {
                         return lessons;
                     }
+                    // Sort the lessons based on the selected sort type and order
                     return lessons.sort((a, b) => {
                         let result;
                         if (this.sortType === 'Price' || this.sortType === 'Availability') {
