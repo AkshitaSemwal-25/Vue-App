@@ -44,7 +44,7 @@
                 <button class="sorting-button" @click="toggleSort">
                     Sort by Price: {{ sortbyPrice ? 'Low - High' : 'High - Low' }}
                 </button>
- 
+
                 <p>Sort by Price:</p>
                 <select v-model="sortType">
                     <option disabled value="unknown">Choose</option>
@@ -93,12 +93,15 @@
                     },
                     sortbyPrice: true,
                     sortType: 'unknown',
+                    teachers: [],
+                    teacherSelected: " "
 
                 };
             },
             // Fetch the lessons data when the component is created
             created() {
                 this.fetchData();
+                this.fetchTeachers();
             },
             // Define methods for adding to cart, checking availability, toggling cart display, and handling checkout
             methods: {
@@ -159,7 +162,7 @@
                     }
                 },
 
-            // Update the lesson availability in the backend after checkout
+             // Update the lesson availability in the backend after checkout
                 async updateLessons(lesson) {
                     let updateBody = {
                         Availability: lesson.Availability
@@ -173,9 +176,17 @@
                         },
                         body: JSON.stringify(updateBody)
                     }
-                    let response = await (fetch (url, options));
+                    let response = await (fetch(url, options));
                 },
-                // Display the lessons in the cart with their quantities
+            // Fetch the list of teachers from the backend
+                async fetchTeachers() {
+                    const url = URL + "/teachers";
+                    let response = await (fetch(url));
+                    if(response.ok) {
+                        this.teachers = await response.json();
+                    }
+                },
+            // Display the lessons in the cart with their quantities
                 displayLessons() {
                     const lessonCounts = {};
                     for (let i = 0; i < this.cart.length; i++) {
@@ -243,9 +254,7 @@
                         return this.sortbyPrice ? result : -result;
                     });
                 }
-
             }
-
         });
         app.mount('#app');
     </script>
