@@ -251,18 +251,19 @@
                     const lessons = [...this.lessons];
 
                     // Filter lessons based on the selected teacher
-                    if(this.teacherSelected !== '') {
+                    if (this.teacherSelected !== '') {
                         const teacher = this.teachers.find(item =>
                             item._id === this.teacherSelected
                         );
+
+                        // Filter lessons based on the selected teacher
+                        if (teacher) {
+                            lessons = lessons.filter(
+                                lesson => teacher.lessonId.includes(lesson.id)
+                            );
+                        }
                     }
-                    
-                    // Filter lessons based on the selected teacher
-                    if(teacher) {
-                        lessons = lessons.filter(
-                            lesson => teacher.lessonId.includes(lesson.id)
-                        );
-                    }
+
                     // If no sort type is selected, return the lessons as is
                     if (this.sortType === 'unknown') {
                         return lessons;
