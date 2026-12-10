@@ -42,7 +42,7 @@
                     <label for="teacher">Choose a Teacher:</label>
 
                     <select id="teacher" v-model="teacherSelected" class="teacher-dropdown">
-                        <option value=" ">Select a Teacher</option>
+                        <option value="">Select a Teacher</option>
 
                         <option v-for="teacher in teachers" :value="teacher._id">
                             {{ teacher.firstName }} {{ teacher.lastName }}
@@ -104,7 +104,7 @@
                     sortbyPrice: true,
                     sortType: 'unknown',
                     teachers: [],
-                    teacherSelected: " "
+                    teacherSelected: ''
 
                 };
             },
@@ -248,36 +248,43 @@
                 },
                 // Sort the lessons based on the selected sort type and order
                 sortedLessons: function () {
-                    const lessons = [...this.lessons];
+
+                    let lessons = [...this.lessons];
 
                     // Filter lessons based on the selected teacher
                     if (this.teacherSelected !== '') {
+
                         const teacher = this.teachers.find(item =>
                             item._id === this.teacherSelected
                         );
 
-                        // Filter lessons based on the selected teacher
                         if (teacher) {
                             lessons = lessons.filter(
-                                lesson => teacher.lessonId.includes(lesson.id)
+                                lesson => teacher.lessonId.includes(lesson.Id)
                             );
                         }
                     }
 
-                    // If no sort type is selected, return the lessons as is
+                    // Sort lessons based on selected sort type
                     if (this.sortType === 'unknown') {
                         return lessons;
                     }
-                    // Sort the lessons based on the selected sort type and order
+
                     return lessons.sort((a, b) => {
+
                         let result;
+
                         if (this.sortType === 'Price' || this.sortType === 'Availability') {
                             result = Number(a[this.sortType]) - Number(b[this.sortType]);
                         }
                         else {
-                            result = String(a[this.sortType] ?? '').localeCompare(String(b[this.sortType] ?? ''));
+                            result = String(a[this.sortType] ?? '').localeCompare(
+                                String(b[this.sortType] ?? '')
+                            );
                         }
+
                         return this.sortbyPrice ? result : -result;
+
                     });
                 }
             }
