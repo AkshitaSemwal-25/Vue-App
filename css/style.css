@@ -199,6 +199,41 @@ main {
     cursor: not-allowed;
 }
 
+/* Teacher Dropdown */
+.teacher-container {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.teacher-container label {
+    font-size: 16px;
+    font-weight: bold;
+    color: #851b39;
+}
+
+.teacher-dropdown {
+    padding: 10px 15px;
+    width: 200px;
+    border: 2px solid #851b39;
+    border-radius: 8px;
+    background-color: #fff5f8;
+    color: #851b39;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+.teacher-dropdown:hover {
+    background-color: #ffe4ec;
+}
+
+.teacher-dropdown:focus {
+    border-color: #c04b70;
+    box-shadow: 0 0 5px rgba(133, 27, 57, 0.3);
+}
+
 
 /* ==============================
    Mobile Layout
